@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CanvasBox Editor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <button onclick="saveScene(); location.href='index.html'">Scenes</button>
+    <button onclick="square1('#478cbf')">+ Add Square</button>
+    <button onclick="addText()">+ Add Text</button>
+    <button onclick="document.getElementById('importFile').click()">Import</button>
+    <input id="importFile" type="file" accept="image/*" style="display:none" onchange="importAsset(this)" />
+    <button class="btn-accent" onclick="exportGame()">Export</button>
+    <button onclick="deleteSquare()">- Delete</button>
+    <button onclick="showTextarea = !showTextarea; refreshInspector();">&lt;/&gt;</button>
+  </div>
+
+  <canvas
+    id="c"
+    width="600"
+    height="360"
+    onpointerdown="selection(event)"
+    onpointermove="drag(event)"
+    onpointerup="stopDrag()"
+    onpointercancel="stopDrag()"
+  ></canvas>
+
+  <div id="properties"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

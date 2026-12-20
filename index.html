@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CanvasBox Projects</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="header">
+    <h1>CanvasBox</h1>
+    <span>Project Manager</span>
+  </div>
+
+  <div class="save-cards"></div>
+
+  <script>
+    const saveCards = document.querySelector(".save-cards");
+    let sceneNames = JSON.parse(localStorage.getItem("sceneNames")) || [];
+
+    function renderScenes() {
+      saveCards.innerHTML = `
+        <button class="card-new" onclick="createScene()">
+          <span class="plus">+</span>
+          <span>New Project</span>
+        </button>
+      `;
+
+      for (const name of sceneNames) {
+        const encoded = encodeURIComponent(name);
+        saveCards.innerHTML += `
+          <div class="card1">
+            <button class="card-open" onclick="location.href='editor.html?scene=${encoded}'">${name}</button>
+            <div class="card-actions">
+              <button class="card-delete" onclick="deleteScene('${encoded}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function createScene() {
+      const input = prompt("Project name:");
+      if (!input) return;
+      const name = input.trim();
+      if (!name) return;
+
+      if (!sceneNames.includes(name)) {
+        sceneNames.push(name);
+        localStorage.setItem("sceneNames", JSON.stringify(sceneNames));
+      }
+      location.href = "editor.html?scene=" + encodeURIComponent(name);
+    }
+
+    function deleteScene(encodedName) {
+      const name = decodeURIComponent(encodedName);
+      sceneNames = sceneNames.filter((item) => item !== name);
+      localStorage.setItem("sceneNames", JSON.stringify(sceneNames));
+      localStorage.removeItem("scene_" + name);
+      renderScenes();
+    }
+
+    renderScenes();
+  </script>
+</body>
+</html>

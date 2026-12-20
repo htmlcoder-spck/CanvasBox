@@ -1,0 +1,243 @@
+:root {
+  --bg: #202531;
+  --panel: #2b3242;
+  --panel-hover: #333b4e;
+  --input-bg: #181c26;
+  --border: #3d475c;
+  --accent: #e34c26;
+  --accent-hover: #f06529;
+  --danger: #c94a4a;
+  --text: #e6ebf5;
+  --muted: #98a4bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.header,
+.topbar,
+.save-cards,
+#c,
+#properties {
+  width: 100%;
+  max-width: 760px;
+}
+
+.header {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.header span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.save-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 12px;
+}
+
+.card1,
+.card-new {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.card1:hover,
+.card-new:hover {
+  background: var(--panel-hover);
+  border-color: var(--accent);
+}
+
+.card-new {
+  border-style: dashed;
+  border-color: var(--accent);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-new .plus {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.card-open {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  word-break: break-word;
+}
+
+.card-open:hover {
+  background: transparent;
+  color: var(--accent-hover);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.card-delete {
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card-delete:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.topbar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+button {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--panel-hover);
+  border-color: var(--accent);
+}
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+#c {
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  touch-action: none;
+  display: block;
+}
+
+#properties {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#properties p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+#properties input[type="text"],
+#properties input[type="number"],
+#properties textarea {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 13px;
+  outline: none;
+}
+
+#properties input[type="text"]:focus,
+#properties input[type="number"]:focus,
+#properties textarea:focus {
+  border-color: var(--accent);
+}
+
+#properties textarea {
+  font-family: monospace;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
